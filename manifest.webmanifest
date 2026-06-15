@@ -1,0 +1,9 @@
+{
+  "name": "八字排盘开源版",
+  "short_name": "八字开源版",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3faf6",
+  "theme_color": "#f3faf6",
+  "lang": "zh-CN"
+}

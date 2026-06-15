@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3faf6">
+  <title>八字排盘开源版</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="view" id="chartView" aria-labelledby="chartTitle">
+      <header class="page-header">
+        <p class="eyebrow">开源 HTML 版</p>
+        <h1 id="chartTitle">八字排盘</h1>
+        <p class="subhead">输入基础信息，排盘后自动复制结果。</p>
+      </header>
+
+      <section class="panel" aria-label="排盘表单">
+        <div class="field-grid two">
+          <label class="field">
+            <span>历法</span>
+            <select id="calendarType">
+              <option value="solar" selected>公历</option>
+              <option value="lunar">农历</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>性别</span>
+            <select id="gender">
+              <option value="male" selected>男</option>
+              <option value="female">女</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-grid date">
+          <label class="field">
+            <span>出生年</span>
+            <input id="year" inputmode="numeric" autocomplete="off" placeholder="1996">
+          </label>
+          <label class="field">
+            <span>月</span>
+            <input id="month" inputmode="numeric" autocomplete="off" placeholder="1">
+          </label>
+          <label class="field">
+            <span>日</span>
+            <input id="day" inputmode="numeric" autocomplete="off" placeholder="1">
+          </label>
+        </div>
+
+        <label class="check-row disabled" id="leapMonthRow">
+          <input id="leapMonth" type="checkbox" disabled>
+          <span>农历闰月</span>
+        </label>
+
+        <label class="field">
+          <span>出生小时</span>
+          <select id="hour"></select>
+        </label>
+
+        <label class="check-row">
+          <input id="saveChart" type="checkbox">
+          <span>保存到本机</span>
+        </label>
+
+        <label class="field">
+          <span>保存名称</span>
+          <input id="chartName" autocomplete="off" placeholder="可不填，系统自动生成">
+        </label>
+
+        <button class="primary-button" id="calculateButton" type="button">排盘并复制</button>
+      </section>
+    </main>
+
+    <main class="view hidden" id="recordsView" aria-labelledby="recordsTitle">
+      <header class="page-header">
+        <p class="eyebrow">本地保存</p>
+        <h1 id="recordsTitle">保存的盘</h1>
+        <p class="subhead">只保存在当前浏览器；换设备或清理浏览器数据会消失。</p>
+      </header>
+      <section class="records" id="recordsList" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <button class="nav-item active" id="chartNav" type="button" aria-current="page">排盘</button>
+    <button class="nav-item" id="recordsNav" type="button">保存的盘</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="action-dialog" id="recordDialog">
+    <form method="dialog">
+      <h2 id="recordDialogTitle">保存的盘</h2>
+      <menu>
+        <button id="copyRecordButton" data-testid="copy-record" value="copy" type="button">复制</button>
+        <button id="deleteRecordButton" data-testid="delete-record" class="danger" value="delete" type="button">删除</button>
+        <button value="cancel">取消</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog class="action-dialog" id="deleteDialog">
+    <form method="dialog">
+      <h2>确认删除</h2>
+      <p id="deleteDialogText">删除后无法恢复。</p>
+      <menu>
+        <button value="cancel">取消</button>
+        <button id="confirmDeleteButton" data-testid="confirm-delete" class="danger" value="delete" type="button">删除</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="./vendor/lunar.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
